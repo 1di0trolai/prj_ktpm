@@ -1,0 +1,32 @@
+# Kết nối hai container giao diện và API với SQL Server ngoài Docker bằng cấu hình từ môi trường.
+name: bluemoon
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: deployment/backend.Dockerfile
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8080
+      DB_URL: "jdbc:sqlserver://${SQLSERVER_HOST:-host.docker.internal}:${SQLSERVER_PORT:-1433};databaseName=${SQLSERVER_DATABASE:-bluemoon};encrypt=true;trustServerCertificate=true"
+      DB_USERNAME: ${DB_USERNAME:?Set DB_USERNAME in .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      REGISTRATION_CODE: ${REGISTRATION_CODE:?Set REGISTRATION_CODE in .env}
+      TZ: Asia/Ho_Chi_Minh
+  frontend:
+    build:
+      context: .
+      dockerfile: deployment/frontend.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s

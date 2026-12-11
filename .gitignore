@@ -1,0 +1,52 @@
+# Cấu hình và khóa riêng; giữ mẫu cấu hình để thiết lập máy mới.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Dependency, công cụ tải về, kết quả build và báo cáo kiểm thử.
+/frontend/node_modules/
+/frontend/dist/
+/backend/target/
+/.tools/
+/.run/
+coverage/
+.nyc_output/
+.coverage
+.coverage.*
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Dữ liệu runtime và bản sao lưu; không bỏ qua frontend/src/data/.
+/backend/data/
+/data/
+*.mv.db
+*.trace.db
+*.bak
+*.backup
+*.dump
+*.dmp
+*.log
+*.pid
+*.tmp
+*.temp
+
+# Cấu hình IDE, tệp tạm của hệ điều hành và công cụ hỗ trợ cục bộ.
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+/.github/modernize/
+/AGENTS.md

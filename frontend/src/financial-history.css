@@ -1,0 +1,95 @@
+/* Định dạng khung lịch sử tài chính và thanh chuyển đổi cách xem. */
+.financial-history {
+  min-width: 0;
+}
+
+.financial-history.is-chart {
+  display: flex;
+  flex-direction: column;
+  height: clamp(380px, 52vh, 520px);
+}
+
+.financial-history.is-chart .financial-history-header {
+  flex: 0 0 auto;
+}
+
+.financial-history.is-chart .financial-history-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.financial-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 12px 20px 0;
+  border-bottom: 1px solid #dae3f0;
+}
+
+.financial-history-tabs {
+  display: flex;
+  align-self: stretch;
+  gap: 24px;
+}
+
+.financial-history-header .financial-year-choice {
+  padding-bottom: 6px;
+  margin-left: auto;
+}
+
+.financial-history-header .financial-year-choice .search-select {
+  width: 92px;
+  flex-basis: 92px;
+}
+
+.financial-history-tabs button {
+  min-height: 38px;
+  margin-bottom: -1px;
+  padding: 6px 0 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #627b98;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.financial-history-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--blue);
+  color: #245fcf;
+  font-weight: 600;
+}
+
+.financial-history-tabs button:focus-visible,
+.financial-history-panel:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.financial-history-panel {
+  margin-top: 8px;
+  border-radius: 3px;
+}
+
+@media (max-width: 560px) {
+  .financial-history-header {
+    gap: 8px 12px;
+    margin-inline: 18px;
+  }
+
+  .financial-history-tabs {
+    gap: 16px;
+  }
+
+  .financial-history-header .financial-year-choice label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

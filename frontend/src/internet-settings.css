@@ -1,0 +1,211 @@
+/* Giữ bố cục thống nhất cho danh sách gói cước và đăng ký internet. */
+.dialog.wide.internet-settings-dialog {
+  width: min(1120px, calc(100vw - 32px));
+  height: min(740px, calc(100dvh - 40px));
+  max-height: calc(100dvh - 40px);
+  overflow: hidden;
+}
+.internet-settings-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.internet-settings-dialog > .dialog-header,
+.internet-settings-dialog > .dialog-footer {
+  flex-shrink: 0;
+  padding: 18px 24px;
+}
+.internet-settings-dialog > .dialog-header h2 {
+  font-size: 18px;
+}
+.internet-settings-dialog > .billing-settings-tabs {
+  flex-shrink: 0;
+  margin: 12px 24px 0;
+}
+.internet-settings-dialog .internet-settings-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px 24px;
+}
+.internet-settings-panel > .billing-heading {
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0;
+  min-height: 40px;
+}
+.internet-settings-panel > .billing-heading h3 {
+  font-size: 15px;
+}
+.internet-settings-panel > .billing-notice {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 8px 12px;
+}
+.internet-settings-panel > .internet-settings-search {
+  flex: 0 0 36px;
+  min-height: 36px;
+}
+.internet-settings-search input {
+  min-height: 36px;
+}
+.internet-settings-table {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.internet-settings-dialog .internet-settings-table > .table-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.internet-settings-table .table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.internet-settings-table table {
+  table-layout: fixed;
+  white-space: normal;
+}
+.internet-settings-table th,
+.internet-settings-table td {
+  padding: 10px 12px;
+  vertical-align: middle;
+  font-size: 13px;
+}
+.internet-settings-table th {
+  height: 44px;
+}
+.internet-settings-table tbody tr {
+  height: 64px;
+}
+.internet-settings-table td strong,
+.internet-settings-table td small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.internet-settings-table td strong {
+  font-size: 13px;
+}
+.internet-settings-table td small {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.internet-settings-table .numeric {
+  text-align: right;
+  white-space: nowrap;
+}
+.internet-settings-table .internet-col-apartment {
+  width: 18%;
+}
+.internet-settings-table .internet-col-plan {
+  width: 27%;
+}
+.internet-settings-table .internet-col-price {
+  width: 19%;
+}
+.internet-settings-table .internet-col-dates {
+  width: 23%;
+}
+.internet-settings-table .internet-col-action {
+  width: 13%;
+  text-align: right;
+}
+.internet-settings-table .internet-col-dates > span {
+  white-space: nowrap;
+}
+.internet-settings-table .internet-col-action .button {
+  min-height: 36px;
+  max-width: 100%;
+  padding: 8px;
+  font-size: 13px;
+  white-space: normal;
+}
+.internet-plans-table .internet-col-plan {
+  width: 29%;
+}
+.internet-plans-table .internet-col-term {
+  width: 18%;
+}
+.internet-plans-table .internet-col-price {
+  width: 22%;
+}
+.internet-plans-table .internet-col-registration {
+  width: 21%;
+}
+.internet-plans-table .internet-col-action {
+  width: 10%;
+}
+.internet-settings-table .pagination {
+  flex-shrink: 0;
+  min-height: 50px;
+  padding: 10px 12px;
+}
+.internet-settings-table .empty {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+}
+@media (max-width: 680px) {
+  .internet-settings-dialog > .dialog-header,
+  .internet-settings-dialog > .dialog-footer {
+    padding: 12px 16px;
+  }
+  .internet-settings-dialog > .dialog-header h2 {
+    font-size: 16px;
+  }
+  .internet-settings-dialog > .billing-settings-tabs {
+    margin: 10px 16px 0;
+  }
+  .internet-settings-dialog .internet-settings-panel {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+  .internet-settings-panel .billing-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .internet-settings-panel .billing-heading .button {
+    min-height: 36px;
+    padding: 8px 10px;
+  }
+  .internet-settings-table table,
+  .internet-settings-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .internet-settings-table thead {
+    display: none;
+  }
+  .internet-settings-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+    height: 152px;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .internet-settings-table td {
+    width: auto !important;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+  .internet-settings-table td:last-child {
+    grid-column: 2;
+    text-align: right;
+  }
+  .internet-settings-table .pagination {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+}

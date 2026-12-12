@@ -1,0 +1,575 @@
+/* Định dạng danh sách thu phí, hóa đơn tổng hợp và các bảng quyên góp. */
+.collections-status {
+  width: 190px;
+  flex: 0 0 190px;
+}
+.collections-donations {
+  margin-top: 32px;
+}
+.collections-donations > h2 {
+  margin: 0 0 18px;
+  font-size: 21px;
+}
+.collections-message {
+  padding: 42px 24px;
+  text-align: center;
+  color: #62768e;
+}
+.collection-amount-due {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  margin-bottom: 22px;
+  background: #f3f7ff;
+  border-radius: 8px;
+}
+.collection-amount-due strong {
+  color: #245fe8;
+}
+.dialog.wide.household-bill-dialog {
+  width: min(1040px, calc(100vw - 32px));
+  height: min(720px, calc(100dvh - 48px));
+  overflow: hidden;
+}
+.household-bill-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.household-bill-dialog > .dialog-header,
+.household-bill-dialog > .dialog-footer {
+  flex-shrink: 0;
+  padding: 16px 24px;
+}
+.household-bill-dialog > .dialog-header h2 {
+  font-size: 18px;
+}
+.household-bill-dialog > .dialog-header p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.household-bill-meta {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px 0;
+  font-size: 13px;
+}
+.household-bill-totals {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 24px;
+}
+.household-bill-totals > div {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f8faff;
+}
+.household-bill-totals dt {
+  color: #62768e;
+  font-size: 13px;
+}
+.household-bill-totals dd {
+  margin: 5px 0 0;
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.household-bill-totals > div:nth-child(2) dd {
+  color: #175f51;
+}
+.household-bill-totals > div:last-child dd {
+  color: #a45b09;
+}
+.household-bill-dialog .household-bill-tabs {
+  flex-shrink: 0;
+  margin: 0 24px;
+}
+.household-bill-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 24px;
+}
+.household-bill-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+.household-bill-table th,
+.household-bill-table td {
+  padding: 10px 12px;
+  font-size: 13px;
+  vertical-align: middle;
+}
+.household-bill-table th:first-child {
+  width: 43%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.household-bill-table thead th:not(:first-child),
+.household-bill-table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.household-bill-table tbody th {
+  background: transparent;
+  color: var(--text);
+  font-weight: 400;
+  border-bottom: 1px solid var(--border);
+}
+.household-bill-table tbody th strong {
+  font-weight: 500;
+}
+.household-bill-table small {
+  display: block;
+  margin-top: 6px;
+  color: #62768e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.household-bill-calculations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.household-bill-calculations > section {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.household-bill-calculations section > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f6f9fe;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.household-bill-calculations h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.household-bill-calculations section > div {
+  padding: 0 14px;
+}
+.household-bill-calculations h4 {
+  margin: 12px 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.household-bill-calculations dl {
+  margin: 0 0 10px;
+}
+.household-bill-calculations dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #edf1f7;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.household-bill-calculations dl > div:last-child {
+  border-bottom: 0;
+}
+.household-bill-calculations dt {
+  color: #62768e;
+}
+.household-bill-calculations dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.collections-donations .donation-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.donations-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.donations-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.donation-carousel {
+  min-width: 0;
+}
+.donation-campaigns {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+  user-select: none;
+}
+.donation-campaigns::-webkit-scrollbar {
+  display: none;
+}
+.donation-campaigns:focus-visible {
+  outline: 2px solid #245fe8;
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+.donation-campaigns.is-dragging {
+  cursor: grabbing;
+}
+.donation-campaign {
+  flex: 0 0 calc(33.333333% - 10.666667px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.donation-campaign > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 70px;
+  padding: 16px 16px 10px;
+}
+.donation-campaign h2 {
+  margin: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.donation-campaign-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 8px 16px 18px;
+  border-bottom: 1px solid #e7edf6;
+}
+.donation-campaign-summary > div {
+  display: grid;
+  gap: 5px;
+}
+.donation-campaign-summary span {
+  color: #62768e;
+  font-size: 12px;
+}
+.donation-campaign-summary strong {
+  font-size: 17px;
+  color: #175f51;
+}
+.donation-ranking-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 10px 16px;
+}
+.donation-ranking-title h3 {
+  margin: 0;
+  font-size: 13px;
+}
+.donation-ranking-title .button {
+  padding: 6px;
+  min-height: 36px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.donation-ranking {
+  min-width: 0;
+  table-layout: fixed;
+}
+.donation-ranking th:last-child {
+  width: 118px;
+}
+.donation-ranking th:first-child,
+.donation-ranking td:first-child {
+  width: 48px;
+}
+.donation-ranking td,
+.donation-ranking th {
+  padding: 10px 12px;
+}
+.donation-ranking td small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 18px;
+}
+.donation-ranking td.align-right {
+  white-space: nowrap;
+}
+.donation-rank {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f1f5fb;
+  color: #62768e;
+}
+.donation-rank.gold,
+.donation-rank.silver,
+.donation-rank.bronze {
+  font-weight: 700;
+  border: 1px solid;
+}
+.donation-rank.gold {
+  color: #785400;
+  background: #fff0b8;
+  border-color: #e6be48;
+}
+.donation-rank.silver {
+  color: #4b5563;
+  background: #edf0f4;
+  border-color: #b6c0cd;
+}
+.donation-rank.bronze {
+  color: #86471c;
+  background: #f6dfcd;
+  border-color: #cc966c;
+}
+.donation-campaign > footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 20px;
+  border-top: 1px solid #e7edf6;
+  margin-top: auto;
+}
+.donation-active {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  white-space: nowrap;
+}
+.field .donation-active input[type="checkbox"] {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+.field .donation-active span {
+  font-size: 13px;
+  font-weight: 400;
+}
+.donation-details-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px 12px;
+}
+.donation-details-summary strong {
+  font-size: 22px;
+  color: #175f51;
+}
+.donation-details-summary span {
+  color: #62768e;
+  font-size: 13px;
+}
+.donation-detail-tabs {
+  margin: 0 24px;
+}
+.dialog.wide.donation-details-dialog {
+  width: min(980px, calc(100vw - 32px));
+  height: min(840px, calc(100dvh - 48px));
+  overflow: hidden;
+}
+.donation-details-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.donation-details-dialog > .dialog-header,
+.donation-details-dialog > .dialog-footer {
+  flex-shrink: 0;
+  padding: 16px 24px;
+}
+.donation-details-dialog > .dialog-header h2 {
+  font-size: 18px;
+}
+.donation-details-dialog > .dialog-header p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.donation-details-dialog > .donation-details-summary {
+  flex-shrink: 0;
+  gap: 16px;
+  padding: 14px 24px 8px;
+}
+.donation-details-dialog .donation-details-summary strong {
+  font-size: 19px;
+}
+.donation-details-dialog > .donation-detail-tabs {
+  flex-shrink: 0;
+  min-height: 42px;
+  margin: 0 24px;
+}
+.donation-details-dialog > .table-toolbar {
+  flex-shrink: 0;
+  padding: 12px 24px;
+  min-height: 56px;
+}
+.donation-details-table {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.donation-details-table > .table-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.donation-details-table .table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.donation-details-table table {
+  min-width: 0;
+  table-layout: fixed;
+}
+.donation-details-table th,
+.donation-details-table td {
+  padding: 8px 16px;
+  vertical-align: middle;
+}
+.donation-details-table th {
+  height: 40px;
+}
+.donation-details-table tbody tr {
+  height: 56px;
+}
+.donation-details-table td,
+.donation-details-table td strong {
+  font-size: 13px;
+}
+.donation-details-table td small {
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+.donation-households-table th:first-child {
+  width: 10%;
+}
+.donation-households-table th:nth-child(2) {
+  width: 44%;
+}
+.donation-households-table th:nth-child(3) {
+  width: 30%;
+}
+.donation-households-table th:last-child {
+  width: 16%;
+}
+.donation-transactions-table th:first-child {
+  width: 26%;
+}
+.donation-transactions-table th:nth-child(2) {
+  width: 28%;
+}
+.donation-transactions-table th:nth-child(3) {
+  width: 18%;
+}
+.donation-transactions-table th:nth-child(4),
+.donation-transactions-table th:last-child {
+  width: 14%;
+}
+.donation-transactions-table .invoice-detail-link {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+.donation-details-table .pagination {
+  flex-shrink: 0;
+  min-height: 54px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--border);
+}
+.donation-details-table .table-wrap:has(> .empty) .table-scroll {
+  flex: 0 0 auto;
+}
+.donation-details-table .empty {
+  flex: 1;
+  padding: 24px;
+}
+@media (max-width: 1199px) {
+  .donation-campaign {
+    flex-basis: calc(50% - 8px);
+  }
+}
+@media (max-width: 680px) {
+  .collections-donations .donation-stats {
+    grid-template-columns: 1fr;
+  }
+  .donations-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .donations-actions {
+    flex-wrap: wrap;
+  }
+  .donations-actions .button {
+    flex: 1;
+  }
+  .donation-campaign {
+    flex-basis: 100%;
+  }
+  .collections-status {
+    width: 100%;
+    flex-basis: auto;
+  }
+  .household-bill-meta {
+    flex-wrap: wrap;
+  }
+  .household-bill-totals {
+    gap: 6px;
+    margin: 12px 16px;
+  }
+  .household-bill-totals > div {
+    padding: 10px 8px;
+  }
+  .household-bill-totals dt {
+    font-size: 11px;
+  }
+  .household-bill-totals dd {
+    font-size: 15px;
+  }
+  .household-bill-body {
+    padding: 10px 16px;
+  }
+  .household-bill-table th,
+  .household-bill-table td {
+    padding: 12px 4px;
+    font-size: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .household-bill-table th:first-child {
+    width: 34%;
+  }
+  .household-bill-calculations {
+    grid-template-columns: 1fr;
+  }
+}

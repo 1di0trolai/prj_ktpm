@@ -1,0 +1,77 @@
+/* Định dạng bảng tài chính theo năm và phần chọn năm báo cáo. */
+.financial-year-table {
+  min-width: 0;
+}
+
+.financial-year-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 24px 16px;
+}
+
+.financial-year-choice.field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.financial-year-choice label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.financial-year-choice .search-select {
+  width: 112px;
+  flex: 0 0 112px;
+}
+
+.financial-year-choice .search-select input {
+  min-height: 38px;
+  padding: 8px 38px 8px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.financial-year-table .table-scroll:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.financial-year-table table {
+  min-width: 820px;
+}
+
+.financial-year-table td,
+.financial-year-table th {
+  font-variant-numeric: tabular-nums;
+}
+
+.financial-year-table tbody th {
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.financial-year-table tfoot {
+  background: #f3f6fc;
+}
+
+.financial-year-table tfoot th,
+.financial-year-table tfoot td {
+  padding-block: 16px;
+}
+
+.financial-year-table .financial-year-empty {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .financial-year-toolbar {
+    padding-inline: 18px;
+  }
+}

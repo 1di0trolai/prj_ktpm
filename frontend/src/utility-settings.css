@@ -1,0 +1,218 @@
+/* Định dạng khung quản lý biểu giá, công tơ và biểu mẫu thiết lập điện nước. */
+.dialog.wide.utility-settings-dialog {
+  width: min(1100px, calc(100vw - 32px));
+  height: min(740px, calc(100dvh - 40px));
+  max-height: calc(100dvh - 40px);
+  overflow: hidden;
+}
+.utility-settings-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.utility-settings-dialog > .dialog-header,
+.utility-settings-dialog > .dialog-footer,
+.utility-editor-dialog > .dialog-header {
+  flex-shrink: 0;
+  padding: 18px 24px;
+}
+.utility-settings-dialog > .dialog-header h2,
+.utility-editor-dialog > .dialog-header h2 {
+  font-size: 18px;
+}
+.utility-settings-dialog > .billing-settings-tabs {
+  flex-shrink: 0;
+  margin: 12px 24px 0;
+}
+.utility-settings-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px 24px;
+}
+.utility-settings-body > .billing-notice,
+.utility-settings-body > .billing-search {
+  flex-shrink: 0;
+}
+.utility-settings-body > .billing-search {
+  flex: 0 0 36px;
+  min-height: 36px;
+}
+.utility-settings-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+  min-height: 40px;
+}
+.utility-settings-toolbar h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.utility-settings-table {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.utility-settings-table > .table-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.utility-settings-table .table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.utility-settings-table table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  white-space: normal;
+}
+.utility-settings-table th,
+.utility-settings-table td {
+  padding: 10px 12px;
+  vertical-align: middle;
+  font-size: 13px;
+}
+.utility-settings-table th {
+  height: 44px;
+}
+.utility-settings-table tbody tr {
+  height: 68px;
+}
+.utility-settings-table td strong,
+.utility-settings-table td small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.utility-settings-table td small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.utility-settings-table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.utility-settings-table th:last-child,
+.utility-settings-table td:last-child {
+  width: 16%;
+  text-align: right;
+}
+.utility-tariffs-table th:first-child {
+  width: 35%;
+}
+.utility-tariffs-table th:nth-child(2) {
+  width: 21%;
+}
+.utility-meters-table th:first-child {
+  width: 14%;
+}
+.utility-meters-table th:nth-child(2) {
+  width: 38%;
+}
+.utility-settings-table td .button {
+  min-height: 36px;
+  padding: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.utility-settings-table .pagination {
+  flex-shrink: 0;
+  min-height: 50px;
+  padding: 10px 12px;
+}
+.utility-settings-table .empty {
+  min-height: 0;
+  padding: 16px;
+}
+.dialog.wide.utility-editor-dialog {
+  width: min(860px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+}
+.utility-editor-body {
+  padding: 18px 24px;
+}
+.utility-editor-body .form-grid {
+  gap: 14px;
+}
+.utility-editor-body .billing-tiers {
+  margin: 16px 0;
+  padding: 12px;
+}
+.billing-tier-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.billing-tier-picker button {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+.billing-tier-picker button[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: #eef4ff;
+}
+.utility-editor-error {
+  padding: 0 24px 16px;
+}
+@media (max-width: 620px) {
+  .utility-settings-dialog > .dialog-header,
+  .utility-settings-dialog > .dialog-footer,
+  .utility-settings-body {
+    padding: 12px 16px;
+  }
+  .utility-settings-dialog > .billing-settings-tabs {
+    margin-inline: 16px;
+  }
+  .utility-settings-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .utility-settings-table table,
+  .utility-settings-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .utility-settings-table thead {
+    display: none;
+  }
+  .utility-settings-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+    height: 156px;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .utility-settings-table td {
+    width: auto !important;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+  .utility-settings-table td:last-child {
+    grid-column: 2;
+    text-align: right;
+  }
+  .utility-settings-table .pagination {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+}

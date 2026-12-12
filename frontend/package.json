@@ -1,0 +1,32 @@
+{
+  "name": "bluemoon-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --import tsx --test tests/*.test.mjs",
+    "format": "prettier --write src tests *.json *.ts index.html",
+    "format:check": "prettier --check src tests *.json *.ts index.html",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "jsdom": "^29.1.1",
+    "prettier": "3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vite": "8.3.8"
+  }
+}

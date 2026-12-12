@@ -1,0 +1,94 @@
+/* Định dạng các khối thống kê và danh sách thu phí theo căn hộ trên Tổng quan. */
+.overview {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.overview-building {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 20px 0;
+}
+.overview-building > div {
+  display: flex;
+  gap: 15px;
+  padding: 0 24px;
+  min-width: 0;
+}
+.overview-building > div + div {
+  border-left: 1px solid var(--border);
+}
+.overview-building svg {
+  margin-top: 3px;
+  color: #6288bd;
+}
+.overview-building > div > div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.overview-building span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.overview-building strong {
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+}
+.overview-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.overview-section-heading h2 {
+  font-size: 17px;
+}
+.overview .metrics-grid {
+  margin-bottom: 0;
+}
+.overview .metric-value {
+  font-size: clamp(20px, 1.6vw, 27px);
+}
+.overview-apartments .card-header {
+  padding-bottom: 3px;
+}
+.overview-apartments table {
+  min-width: 830px;
+}
+.overview-apartments .cell-link {
+  min-height: 42px;
+}
+.overview-apartments .cell-link strong {
+  font-weight: 600;
+}
+@media (max-width: 650px) {
+  .overview {
+    gap: 20px;
+  }
+  .overview-building {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+  .overview-building > div {
+    padding: 16px 0;
+  }
+  .overview-building > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .overview-building > div > div {
+    grid-template-columns: auto 1fr;
+    gap: 3px 16px;
+    width: 100%;
+  }
+  .overview-building strong {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: end;
+  }
+}

@@ -1,0 +1,140 @@
+/* Định dạng vùng vẽ, trục, điểm dữ liệu và chú giải biểu đồ thực nhận. */
+.cash-chart {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 20px 12px;
+}
+
+.cash-chart-series-name,
+.cash-chart-footer {
+  display: flex;
+  align-items: center;
+}
+
+.cash-chart-series-name {
+  gap: 7px;
+  color: #284976;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cash-chart-series-name i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2764e7;
+}
+
+.cash-chart-plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.cash-chart-plot:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.cash-chart-plot svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cash-chart-grid {
+  stroke: #e4ebf4;
+  stroke-dasharray: 4 5;
+}
+
+.cash-chart-axis {
+  stroke: #d4dfed;
+}
+
+.cash-chart-label {
+  fill: #7488a1;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.cash-chart-line {
+  fill: none;
+  stroke: #2764e7;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.cash-chart-guide {
+  stroke: #a6bfe9;
+  stroke-dasharray: 3 4;
+  pointer-events: none;
+}
+
+.cash-chart-point[role="button"] {
+  cursor: pointer;
+}
+
+.cash-chart-dot {
+  fill: #fff;
+  stroke: #2764e7;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.cash-chart-point:focus {
+  outline: none;
+}
+
+.cash-chart-point:focus-visible .cash-chart-dot,
+.cash-chart-point.is-active .cash-chart-dot {
+  stroke-width: 3;
+  fill: #e9f0ff;
+}
+
+.cash-chart-tooltip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 5px;
+  max-width: 230px;
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 10px 13px;
+  border: 1px solid #dce6f4;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgb(23 50 89 / 12%);
+  color: #627b98;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.cash-chart-tooltip strong {
+  color: #224e90;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.cash-chart-footer {
+  flex: 0 0 auto;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 24px;
+  gap: 8px 16px;
+  color: #7488a1;
+  font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  .cash-chart {
+    padding: 10px 12px;
+  }
+}

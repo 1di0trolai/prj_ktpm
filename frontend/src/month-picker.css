@@ -1,0 +1,78 @@
+/* Định dạng bộ chọn kỳ, lịch lựa chọn và trạng thái điều khiển bàn phím. */
+.month-picker {
+  position: relative;
+  min-width: 0;
+}
+.month-picker-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #d6e0ed;
+  border-radius: 7px;
+  background: var(--surface);
+  color: #3c536e;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.month-picker-trigger > span {
+  flex: 1;
+  text-align: left;
+}
+.month-picker-trigger > svg {
+  color: #58718e;
+}
+.month-picker-popup {
+  z-index: 30;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #0b223c24;
+}
+.month-picker-year {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.month-picker-year button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+}
+.month-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.month-picker-grid button {
+  min-height: 40px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+.month-picker-grid button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+}
+.month-picker-year button:hover:not(:disabled),
+.month-picker-grid button:hover:not(:disabled):not([aria-pressed="true"]) {
+  background: #edf3ff;
+  color: var(--blue);
+}
+.month-picker-trigger[aria-expanded="true"] {
+  border-color: #80aaff;
+}
